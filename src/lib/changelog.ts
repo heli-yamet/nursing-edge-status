@@ -6,6 +6,16 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-11-30",
+    version: "0.0.36",
+    items: [
+      "December client testing prep on the learner app: View Results on the last question ends the session and opens Results; ended Practice and Review pages keep session aggregates and add a per-question read-only breakdown from saved attempts",
+      "Review when nothing is due now uses saved cycle history and What Happens Next instead of always showing the new-learner message; due-but-unavailable cases use clearer copy",
+      "Admin Content Imports: Clear all wipes the question bank, import batches, relationship data, and review schedules; every active learner session is ended first; modal No or Yes, type CLEAR, and checkboxes for calibration records, learner exposures, and import audits",
+      "Admin ops and auth: signed-in admins and learners redirect off public entry pages; database backup job polling no longer lists Blob on idle pages; all active admins may backup, restore, and export learners; pending admin approvals stay Super Admin only",
+    ],
+  },
+  {
     date: "2026-11-25",
     version: "0.0.35",
     items: [
@@ -323,4 +333,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "Developer Complete milestone delivered 25 November 2026; client publish and link or teaching approval remain before public launch";
+  "November 2026 Developer Complete baseline stands; 30 November adds December client-testing fixes (Results flow, Review idle copy, admin Clear all for R7 re-import). Publish and link or teaching approval still gate public launch";
