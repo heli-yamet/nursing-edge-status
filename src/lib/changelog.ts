@@ -6,10 +6,19 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-02",
+    version: "0.0.37",
+    items: [
+      "Learner question-bank feature renamed Practice to Train: routes /train and /train/session, nav label Train, session type TRAIN in MongoDB and APIs, and home actions start-train; old /practice paths are not redirected",
+      "Admin copy and evidence filters use Train; learner admin summary reports train_sessions instead of practice_sessions",
+      "Operator cutover: deploy learner and admin together after sessions.type is TRAIN only; verification is distinct types TRAIN, REVIEW, and CALIBRATION with zero PRACTICE rows",
+    ],
+  },
+  {
     date: "2026-11-30",
     version: "0.0.36",
     items: [
-      "December client testing prep on the learner app: View Results on the last question ends the session and opens Results; ended Practice and Review pages keep session aggregates and add a per-question read-only breakdown from saved attempts",
+      "December client testing prep on the learner app: View Results on the last question ends the session and opens Results; ended Train and Review pages keep session aggregates and add a per-question read-only breakdown from saved attempts",
       "Review when nothing is due now uses saved cycle history and What Happens Next instead of always showing the new-learner message; due-but-unavailable cases use clearer copy",
       "Admin Content Imports: Clear all wipes the question bank, import batches, relationship data, and review schedules; every active learner session is ended first; modal No or Yes, type CLEAR, and checkboxes for calibration records, learner exposures, and import audits",
       "Admin ops and auth: signed-in admins and learners redirect off public entry pages; database backup job polling no longer lists Blob on idle pages; all active admins may backup, restore, and export learners; pending admin approvals stay Super Admin only",
@@ -19,9 +28,9 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-11-25",
     version: "0.0.35",
     items: [
-      "Developer Complete milestone: learner Practice, Review, Results, and Progress; admin Overview, Learners, Learning Evidence, Content Imports with publish and link/teaching Approve, Audit, learner export, and Super Admin Database backup/restore",
+      "Developer Complete milestone: learner Train, Review, Results, and Progress; admin Overview, Learners, Learning Evidence, Content Imports with publish and link/teaching Approve, Audit, learner export, and Super Admin Database backup/restore",
       "Handoff package in nursing-edge/scripts/developer-complete-handoff and client message in nursing-edge/scripts/client-update-developer-complete-2026-11-25.md; Wed gate test run 417 passed with 24h Repair and 72h Confirmation in production delay constants",
-      "Imported directed links and Review teaching remain unapproved until the client acts in admin; Practice launch still requires mvp_eligible at least 2,000 published questions per the eligibility report",
+      "Imported directed links and Review teaching remain unapproved until the client acts in admin; Train launch still requires mvp_eligible at least 2,000 published questions per the eligibility report",
     ],
   },
   {
@@ -37,7 +46,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-11-20",
     version: "0.0.33",
     items: [
-      "Friday launch scenario gate (week of 16 Nov): paid or manual-grant access, revoked access blocking Practice and Review, Practice commit flow, Review from due cycles, read-only admin Overview and Learning Evidence, and pre-commit player safety traced in unit tests with notes in nursing-edge/scripts/launch-scenarios.md",
+      "Friday launch scenario gate (week of 16 Nov): paid or manual-grant access, revoked access blocking Train and Review, Train commit flow, Review from due cycles, read-only admin Overview and Learning Evidence, and pre-commit player safety traced in unit tests with notes in nursing-edge/scripts/launch-scenarios.md",
       "Restore resume evidence unchanged: dev clone drill verification passed with the same ACTIVE session and attempt totals after restore; operators use Super Admin Database Blob backup and restore per mongodb-restore.md",
       "Developer Complete remains 25 Nov: reset Repair and Confirmation test delays to 24h and 72h on 23 Nov, then end-to-end staging walkthrough and packaged handoff; client update draft in nursing-edge/scripts/client-update-draft-2026-11-20.md",
     ],
@@ -47,7 +56,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "0.0.32",
     items: [
       "Accessibility week (Thursday): contrast pass on the teal and navy palette; commit and interview errors use #9B2C2C; text links on white prefer #08666C",
-      "Practice and Review question flow: confidence and answer selection show border, weight, and semibold label cues—not color alone; six-state copy stays text-only; narrow (~390px) layout uses full-width actions, break-words on stem and options",
+      "Train and Review question flow: confidence and answer selection show border, weight, and semibold label cues—not color alone; six-state copy stays text-only; narrow (~390px) layout uses full-width actions, break-words on stem and options",
       "Admin import FilterMenu and question jump controls at 48px touch height; baseline and calibration secondary buttons aligned to dark teal; Developer Complete notes in nursing-edge/scripts/accessibility-contrast-mobile.md",
     ],
   },
@@ -55,7 +64,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-11-18",
     version: "0.0.31",
     items: [
-      "Accessibility week (Wednesday): screen-reader labels and roles on learner Practice/Review question flow (MCQ/SATA fieldsets, confidence radios, support skip, end-session dialog) plus polite post-commit announcements that state outcome and confidence without reading full rationales",
+      "Accessibility week (Wednesday): screen-reader labels and roles on learner Train/Review question flow (MCQ/SATA fieldsets, confidence radios, support skip, end-session dialog) plus polite post-commit announcements that state outcome and confidence without reading full rationales",
       "Admin document titles for Overview, imports, learners, audit, learning evidence, database, and access; filter panels and table FilterMenu controls have discernible names",
       "Pre-commit player safety reaffirmed in player-question and player-load tests; notes and limits for Developer Complete in nursing-edge/scripts/accessibility-screen-reader.md",
     ],
@@ -64,7 +73,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-11-17",
     version: "0.0.30",
     items: [
-      "Accessibility week (Tuesday): keyboard tab order and visible focus rings on learner Home, Practice, Review, and Progress shells, plus admin sign-in nav, Content Imports, Learners, Overview, Audit, and Database backup flows",
+      "Accessibility week (Tuesday): keyboard tab order and visible focus rings on learner Home, Train, Review, and Progress shells, plus admin sign-in nav, Content Imports, Learners, Overview, Audit, and Database backup flows",
       "Skip-to-main-content links on learner and admin app shells; global :focus-visible styling and scroll margin so focus is not hidden under sticky headers",
       "Dialogs and confirmations (end session, question detail, database backup/restore, job overlay) trap focus while open and return focus to the control that opened them when closed; known limits are listed in nursing-edge/scripts/accessibility-keyboard-focus.md for Developer Complete notes",
     ],
@@ -92,8 +101,8 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "0.0.27",
     items: [
       "Unit tests lock pre-commit player payloads: open and held-feedback question JSON stays stem and safe options only; answer keys, rationales, and post-commit teaching stay off the wire before commit",
-      "Practice and Review pages load question content only through the trimmed server projection, not a full question version document",
-      "Every sensitive admin API route requires an active admin session; learner Practice, Review, Baseline, commit, draft, interview, and session control routes bind work to the signed-in learner, not a client-supplied session or learner id",
+      "Train and Review pages load question content only through the trimmed server projection, not a full question version document",
+      "Every sensitive admin API route requires an active admin session; learner Train, Review, Baseline, commit, draft, interview, and session control routes bind work to the signed-in learner, not a client-supplied session or learner id",
     ],
   },
   {
@@ -127,7 +136,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-11-04",
     version: "0.0.23",
     items: [
-      "Admin Learners: search by email for a read-only snapshot of access, Calibration status, Practice and Review activity counts, and a timeline of committed attempts with confidence, six-state, Review effects, Interview deliveries, and physiology support skips as skips",
+      "Admin Learners: search by email for a read-only snapshot of access, Calibration status, Train and Review activity counts, and a timeline of committed attempts with confidence, six-state, Review effects, Interview deliveries, and physiology support skips as skips",
       "Review Trace from a timeline entry shows the source attempt, rule set, stage, due and expiry window, pause extension, transitions, session seed and order, deferred owners, and when an approved link placed a sibling or physiology question",
     ],
   },
@@ -163,10 +172,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-10-28",
     version: "0.0.19",
     items: [
-      "Practice and Review ended-session pages show Results from that session's own committed attempts only",
+      "Train and Review ended-session pages show Results from that session's own committed attempts only",
       "Assigned and answered are separate. Accuracy is correct divided by answered, not by assigned",
       "Confidence counts, six-state counts, and accuracy by confidence reconcile to the number answered. Zero answered shows a no-answer state, not 0%",
-      "Practice and Review Results never merge. Review keeps clinical and physiology counts separate",
+      "Train and Review Results never merge. Review keeps clinical and physiology counts separate",
     ],
   },
   {
@@ -195,14 +204,14 @@ export const CHANGELOG: ChangelogEntry[] = [
     items: [
       "Content Imports no longer depends on exact workbook file names. Split or renamed workbooks get the right role",
       "A valid AP_ITEMS sheet marks physiology questions. Otherwise \"Sibling\" in the file name marks sibling questions, and any other workbook is clinical core",
-      "The import result shows the role used and any warning. Sibling and physiology questions stay out of Practice, and nothing is published or approved",
+      "The import result shows the role used and any warning. Sibling and physiology questions stay out of Train, and nothing is published or approved",
     ],
   },
   {
     date: "2026-10-16",
     version: "0.0.15",
     items: [
-      "Practice leaves out sibling and physiology versions. A published question with no role stays eligible, and the Calibration 35 stay reserved",
+      "Train leaves out sibling and physiology versions. A published question with no role stays eligible, and the Calibration 35 stay reserved",
       "Content Imports has a Links tab. Approve or Ban records the admin, that exact revision, and the time",
       "Imported workbook approvals stay null. Review still shows the original question",
     ],
@@ -221,7 +230,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "0.0.13",
     items: [
       "Clinical workbooks stage question content and store maps, directed links, topics, teaching, and evidence",
-      "2,004 successor clinical versions stay staged as clinical core; 500 siblings stay staged and reserved from Practice",
+      "2,004 successor clinical versions stay staged as clinical core; 500 siblings stay staged and reserved from Train",
       "Published earlier versions stay published. Approvals stay null. A content failure does not remove a sound map",
     ],
   },
@@ -246,7 +255,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "0.0.10",
     items: [
       "Admin can save a Product Owner Calibration set of exactly 35 imported question versions",
-      "Ordinary Practice eligibility excludes that Calibration set; the app does not guess the 35 from IDs",
+      "Ordinary Train eligibility excludes that Calibration set; the app does not guess the 35 from IDs",
       "Upload as Calibration or Set selected as Calibration; a count other than 35 is rejected",
     ],
   },
@@ -274,7 +283,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     items: [
       "Admin Manual access: grant Nursing Edge access to an email that has not paid; no invitation is sent",
       "A new learner receives a verification code only when that email is already paid or manually granted",
-      "After verification: Terms and Privacy, one-time orientation, then Home. Practice, Review, and Progress do not open questions",
+      "After verification: Terms and Privacy, one-time orientation, then Home. Train, Review, and Progress do not open questions",
       "Admin Content Imports: publish selected staged versions; learners still do not see questions",
     ],
   },
@@ -333,4 +342,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "November 2026 Developer Complete baseline stands; 30 November adds December client-testing fixes (Results flow, Review idle copy, admin Clear all for R7 re-import). Publish and link or teaching approval still gate public launch";
+  "December 2026: learner question bank is Train (not Practice); deploy learner and admin together after Mongo sessions.type is TRAIN only. Developer Complete baseline stands; publish and link or teaching approval still gate public launch";
