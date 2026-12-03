@@ -6,6 +6,16 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-03",
+    version: "0.0.38",
+    items: [
+      "Admin navigation: Dashboard, Accounts, Contents (Train), Evidence, and System (Database, Audit); Learners is no longer a top-level nav item—Accounts stays highlighted on the learners page",
+      "Admin mobile nav uses inline icon buttons with accessible names and keyboard-friendly Contents and System dropdowns; Overview is labeled Dashboard",
+      "Admin routes Manual access to /accounts and Content Imports to /train; old /access and /imports paths are not redirected",
+      "Deploy admin when ready to pick up nav and route changes; learner directory APIs and Accounts learners table are next",
+    ],
+  },
+  {
     date: "2026-12-02",
     version: "0.0.37",
     items: [
@@ -342,4 +352,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "December 2026: learner question bank is Train (not Practice); deploy learner and admin together after Mongo sessions.type is TRAIN only. Developer Complete baseline stands; publish and link or teaching approval still gate public launch";
+  "December 2026: learner question bank is Train (not Practice). Admin console nav and routes updated in repo—/accounts and /train replace /access and /imports with no redirects; deploy admin to apply. Next: learners directory APIs and Accounts learners table. Publish and link or teaching approval still gate public Train launch.";
