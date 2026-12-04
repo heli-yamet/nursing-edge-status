@@ -11,8 +11,9 @@ export const CHANGELOG: ChangelogEntry[] = [
     items: [
       "Learner admin APIs: GET /api/admin/learners returns the learners directory with entitlement status (Purchased, Granted, Expired, Revoked, No access) plus pending manual grants shown as Granted (not registered) with no profile link",
       "GET /api/admin/learners/profile?email= returns identity, access and Calibration summaries, and activity counts without the timeline; GET /api/admin/learners/timeline?email=&cursor=&limit= paginates activity newest first with keyset cursors",
-      "GET /api/admin/access-grants list retired; POST manual grant unchanged. Admin Learners search uses profile plus paginated timeline until the Accounts directory UI ships",
-      "Deploy the learner app to apply API changes; next in repo is Accounts learners table and Learners combobox (directory provider)",
+      "GET /api/admin/access-grants list retired; POST manual grant unchanged. Admin Learners search uses profile plus paginated timeline",
+      "Admin Accounts page: the old Recent grants list is replaced by a Learners table (email, name, status, created) loaded from GET /api/admin/learners; it reloads after a manual grant, and the Accounts page no longer sends GET to /api/admin/access-grants",
+      "Deploy learner and admin together to apply these changes; next is the shared learners directory, Learners combobox, and infinite loading",
     ],
   },
   {
@@ -362,4 +363,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "December 2026: learner question bank is Train (not Practice). Admin learners directory, profile, and paginated timeline APIs are in the learner app repo—deploy learner to apply. Admin nav and /accounts and /train routes need an admin deploy when ready. Next: Accounts learners table and Learners combobox. Publish and link or teaching approval still gate public Train launch.";
+  "December 2026: learner question bank is Train (not Practice). Admin learners directory, profile, and paginated timeline APIs and the Accounts learners table (with status) are in the repo—deploy learner and admin together to apply. Admin nav and /accounts and /train routes ship with the admin deploy. Next: Learners combobox and infinite loading. Publish and link or teaching approval still gate public Train launch.";
