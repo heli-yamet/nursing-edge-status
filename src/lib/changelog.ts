@@ -6,6 +6,16 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-04",
+    version: "0.0.39",
+    items: [
+      "Learner admin APIs: GET /api/admin/learners returns the learners directory with entitlement status (Purchased, Granted, Expired, Revoked, No access) plus pending manual grants shown as Granted (not registered) with no profile link",
+      "GET /api/admin/learners/profile?email= returns identity, access and Calibration summaries, and activity counts without the timeline; GET /api/admin/learners/timeline?email=&cursor=&limit= paginates activity newest first with keyset cursors",
+      "GET /api/admin/access-grants list retired; POST manual grant unchanged. Admin Learners search uses profile plus paginated timeline until the Accounts directory UI ships",
+      "Deploy the learner app to apply API changes; next in repo is Accounts learners table and Learners combobox (directory provider)",
+    ],
+  },
+  {
     date: "2026-12-03",
     version: "0.0.38",
     items: [
@@ -352,4 +362,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "December 2026: learner question bank is Train (not Practice). Admin console nav and routes updated in repo—/accounts and /train replace /access and /imports with no redirects; deploy admin to apply. Next: learners directory APIs and Accounts learners table. Publish and link or teaching approval still gate public Train launch.";
+  "December 2026: learner question bank is Train (not Practice). Admin learners directory, profile, and paginated timeline APIs are in the learner app repo—deploy learner to apply. Admin nav and /accounts and /train routes need an admin deploy when ready. Next: Accounts learners table and Learners combobox. Publish and link or teaching approval still gate public Train launch.";
