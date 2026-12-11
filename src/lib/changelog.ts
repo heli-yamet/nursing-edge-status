@@ -6,6 +6,15 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-11",
+    version: "0.0.42",
+    items: [
+      "Phase B delivery: admin verification checklist in nursing-edge/scripts/phase-b-manual-checklist.md; admin vitest for learner directory filter labels and infinite-scroll dedupe",
+      "Deploy admin (and status site when changelog changes) so Accounts, Learners combobox, and infinite-loading tables match learner APIs from 0.0.39–0.0.41",
+      "Manual pass: B1–B2 nav and routes, B4 Accounts learners table and Learners selection without URL params, B5 scroll loading on Links, Teaching, Learning Evidence, and learner timeline",
+    ],
+  },
+  {
     date: "2026-12-10",
     version: "0.0.41",
     items: [
@@ -384,4 +393,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "December 2026: learner question bank is Train (not Practice). Admin Accounts and Learners UI (directory, table, combobox) and infinite loading for Links, Teaching, Learning Evidence, and the learner timeline are in the repo—deploy learner, admin, and this status site together to apply. Next: B6 verification and admin delivery. Publish and link or teaching approval still gate public Train launch.";
+  "December 2026: Phase B admin is delivered—Accounts and Learners UI, cursor-backed infinite loading on Links, Teaching, Learning Evidence, and learner timelines. Deploy admin and the status site to pick up 0.0.42; learner APIs should already be live from 0.0.39–0.0.41. Publish and link or teaching approval still gate public Train launch.";
