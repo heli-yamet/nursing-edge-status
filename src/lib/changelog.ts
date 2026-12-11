@@ -6,6 +6,27 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-10",
+    version: "0.0.41",
+    items: [
+      "Admin infinite loading: shared useInfiniteAdminLoad hook (IntersectionObserver sentinel, abort on filter change, dedupe by id, Retry on error)—no Load more button",
+      "GET /api/admin/link-decisions and GET /api/admin/teaching-decisions accept cursor, limit, and server-side decision filters; links also filter by kind (clinical vs physiology)",
+      "GET /api/admin/learning-evidence returns paginated rows with keyset cursor; first request includes matched-attempt summary and topics, scroll requests append rows only",
+      "Admin Content Imports Links and Teaching tabs and Learning Evidence table load pages as you scroll; learner Activity timeline on /learners pages the timeline API instead of fetching all pages up front",
+      "Deploy learner and admin together for cursor APIs; status site documents 0.0.41. Next: B6 verification checklist and admin delivery",
+    ],
+  },
+  {
+    date: "2026-12-09",
+    version: "0.0.40",
+    items: [
+      "LearnersDirectoryProvider in admin console layout: loads GET /api/admin/learners once when the session is ready, holds selected learner in memory (no URL params), reload() after a successful manual grant",
+      "Accounts page: Learners table (email, name, entitlement status, created) replaces the old grants list; row click or menu opens /learners with that learner preselected; table grows on scroll from the in-memory directory",
+      "Learners page: searchable combobox filters the directory by email and name (useDeferredValue); profile loads from GET /api/admin/learners/profile; direct visit shows empty state until a learner is chosen",
+      "Deploy admin with learner APIs from 0.0.39 to use the Accounts and Learners UI",
+    ],
+  },
+  {
     date: "2026-12-04",
     version: "0.0.39",
     items: [
@@ -363,4 +384,4 @@ export const CHANGELOG: ChangelogEntry[] = [
 ];
 
 export const SERVICE_STATUS_MESSAGE =
-  "December 2026: learner question bank is Train (not Practice). Admin learners directory, profile, and paginated timeline APIs and the Accounts learners table (with status) are in the repo—deploy learner and admin together to apply. Admin nav and /accounts and /train routes ship with the admin deploy. Next: Learners combobox and infinite loading. Publish and link or teaching approval still gate public Train launch.";
+  "December 2026: learner question bank is Train (not Practice). Admin Accounts and Learners UI (directory, table, combobox) and infinite loading for Links, Teaching, Learning Evidence, and the learner timeline are in the repo—deploy learner, admin, and this status site together to apply. Next: B6 verification and admin delivery. Publish and link or teaching approval still gate public Train launch.";
